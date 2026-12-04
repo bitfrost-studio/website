@@ -45,9 +45,4 @@ It builds a fresh Docker image from `origin/main`, restarts the `bitfrost-web` c
 It always deploys `main`, never your local branch or uncommitted changes, so it is safe to run from your dev clone.
 The start page shows the deployed commit and build time.
 
-Users without Docker access deploy through the `server` user's clone. This needs a one-time sudo rule on the homelab:
-
-```text
-# /etc/sudoers.d/bitfrost-deploy (edit with: sudo visudo -f /etc/sudoers.d/bitfrost-deploy)
-<user> ALL=(server) NOPASSWD: /home/server/development/bitfrost-studio/deploy.sh
-```
+Your user needs Docker access on the homelab (member of the `docker` group).

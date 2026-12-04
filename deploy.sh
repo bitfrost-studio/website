@@ -6,11 +6,9 @@
 # (current branch, uncommitted changes, running `npm run dev`) is not touched.
 set -euo pipefail
 
-# Users without Docker access deploy through the server user's clone,
-# allowed by a sudo rule for exactly this script (see README).
-SERVER_CLONE=/home/server/development/bitfrost-studio
 if ! docker info >/dev/null 2>&1; then
-	exec sudo -u server "$SERVER_CLONE/deploy.sh"
+	echo "!! No Docker access. Your user must be in the docker group (sudo usermod -aG docker \$USER, then log in again)." >&2
+	exit 1
 fi
 
 cd "$(dirname "$0")"
