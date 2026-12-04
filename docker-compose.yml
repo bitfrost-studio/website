@@ -1,0 +1,30 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
+        BUILD_TIME: ${BUILD_TIME:-unknown}
+
+    container_name: bitfrost-web
+    restart: unless-stopped
+
+    environment:
+      ORIGIN: https://bitfrost-studio.mrxmrq.de
+
+    networks:
+      - cf-bitfrost
+
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+# Shared with the cloudflared container, which routes bitfrost-studio.mrxmrq.de here
+networks:
+  cf-bitfrost:
+    external: true
