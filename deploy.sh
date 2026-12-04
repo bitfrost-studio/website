@@ -1,16 +1,48 @@
 #!/usr/bin/env bash
-# Deploys the current main branch on the homelab: pull, rebuild, restart.
+# Deploys the current state of origin/main live on the homelab:
+# builds a fresh image from main and restarts the bitfrost-web container.
+#
+# Builds from a clean export of origin/main, so your working copy
+# (current branch, uncommitted changes, running `npm run dev`) is not touched.
 set -euo pipefail
+
+if ! docker info >/dev/null 2>&1; then
+	echo "!! No Docker access. Your user must be in the docker group (sudo usermod -aG docker \$USER, then log in again)." >&2
+	exit 1
+fi
+
 cd "$(dirname "$0")"
 
-git fetch origin main
-git checkout main
-git pull --ff-only origin main
+PROJECT=bitfrost-studio
+CONTAINER=bitfrost-web
 
-export GIT_COMMIT="$(git rev-parse --short HEAD)"
+echo "==> Fetching main"
+git fetch --quiet origin main
+# Keep a clean main checkout (like the server clone) up to date, including this script
+if [ "$(git branch --show-current)" = "main" ] && [ -z "$(git status --porcelain)" ]; then
+	git merge --quiet --ff-only origin/main
+fi
+export GIT_COMMIT="$(git rev-parse --short origin/main)"
 export BUILD_TIME="$(date -Iseconds)"
 
-docker compose up -d --build
+SRC="$(mktemp -d)"
+trap 'rm -rf "$SRC"' EXIT
+git archive origin/main | tar -x -C "$SRC"
+
+echo "==> Building and starting ${GIT_COMMIT}"
+docker compose -p "$PROJECT" --project-directory "$SRC" -f "$SRC/docker-compose.yml" up -d --build
 docker image prune -f >/dev/null
 
-echo "Deployed ${GIT_COMMIT} at ${BUILD_TIME}"
+echo "==> Waiting for ${CONTAINER} to become healthy"
+for _ in $(seq 1 30); do
+	status="$(docker inspect -f '{{.State.Health.Status}}' "$CONTAINER" 2>/dev/null || echo missing)"
+	if [ "$status" = "healthy" ]; then
+		echo "==> Live: ${GIT_COMMIT} (built ${BUILD_TIME}) at https://bitfrost-studio.mrxmrq.de"
+		exit 0
+	fi
+	sleep 2
+done
+
+echo "!! ${CONTAINER} is not healthy (status: ${status}). Logs:" >&2
+docker logs --tail 50 "$CONTAINER" >&2
+exit 1
