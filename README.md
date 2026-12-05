@@ -35,6 +35,8 @@ Most content lives in plain TypeScript files, no CMS needed:
 
 English is the default at `/`, German lives under `/de`.
 
+The pixel font is "BitFrost Jersey": Jersey 10 with a round capital A. To rebuild it (e.g. after updating `@fontsource/jersey-10`), run `python3 scripts/patch-font.py` (needs `pip install fonttools brotli`).
+
 ## Security
 
 - Strict Content-Security-Policy (only our own origin, nonces for inline scripts), configured in `vite.config.ts`

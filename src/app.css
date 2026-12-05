@@ -1,15 +1,15 @@
 /* Global styles and design tokens. Colours are taken from the BitFrost logo. */
 
-/* Jersey 10 (self-hosted from @fontsource). It renders small for its font-size, so it is
+/* "BitFrost Jersey": Jersey 10 with a round capital A, built by scripts/patch-font.py
+   (SIL OFL, see src/lib/assets/fonts/OFL.txt). It renders small for its font-size, so it is
    scaled up once here with size-adjust instead of bumping every font-size on the site. */
 @font-face {
-	font-family: 'Jersey 10';
+	font-family: 'BitFrost Jersey';
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
 	size-adjust: 125%;
-	src: url('../node_modules/@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2')
-		format('woff2');
+	src: url('./lib/assets/fonts/bitfrost-jersey-latin.woff2') format('woff2');
 	unicode-range:
 		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
 		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -43,7 +43,7 @@
 	);
 	--frost-x: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet), var(--purple));
 
-	--font-pixel: 'Jersey 10', 'VT323', monospace;
+	--font-pixel: 'BitFrost Jersey', 'VT323', monospace;
 	--font-mono: 'VT323', ui-monospace, monospace;
 	--font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
