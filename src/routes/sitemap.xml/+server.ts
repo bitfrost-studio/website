@@ -1,9 +1,18 @@
 import { posts } from '#lib/devlog.ts';
+import { games } from '#lib/games.ts';
 import { absoluteUrl, locales } from '#lib/i18n.ts';
 import { site } from '#lib/site.ts';
 import type { RequestHandler } from './$types';
 
-const pages = ['/', '/devlog', '/imprint', '/privacy', ...posts.map((p) => `/devlog/${p.slug}`)];
+const pages = [
+	'/',
+	'/games',
+	'/devlog',
+	'/imprint',
+	'/privacy',
+	...games.map((g) => `/games/${g.slug}`),
+	...posts.map((p) => `/devlog/${p.slug}`)
+];
 
 export const GET: RequestHandler = () => {
 	const urls = pages.flatMap((path) =>

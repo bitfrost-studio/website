@@ -28,7 +28,8 @@ npm run format   # auto-format
 
 Most content lives in plain TypeScript files, no CMS needed:
 
-- `src/lib/content.ts`: all texts in English and German (team, game, ...)
+- `src/lib/content.ts`: all texts in English and German (team, labels, ...)
+- `src/lib/games.ts`: our games, each gets a page at `/games/<slug>` (download, story, bugs, ...)
 - `src/lib/devlog.ts`: devlog posts (copy an entry to add a post)
 - `src/lib/site.ts`: contact email and social links (empty URL = shown as "soon")
 - `src/routes/[[lang=lang]]/imprint` and `privacy`: legal pages, fill in the `[placeholders]`

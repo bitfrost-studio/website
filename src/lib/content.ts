@@ -10,7 +10,7 @@ const en = {
 			'BitFrost Studio is a tiny indie game studio of two friends. We are currently building a roguelike.'
 	},
 	nav: {
-		game: 'Game',
+		games: 'Games',
 		team: 'Team',
 		devlog: 'Devlog',
 		contact: 'Contact',
@@ -25,25 +25,31 @@ const en = {
 	},
 	game: {
 		heading: 'Now in development',
-		codename: 'Codename: TBA',
-		genre: 'Roguelike',
-		pitch:
-			'Our first game as BitFrost: a roguelike where every run is different, every death teaches you something and every victory is earned.',
-		features: [
-			'Procedurally generated runs',
-			'Permadeath with meta-progression',
-			'Hand-made pixel art',
-			'Tight, readable combat'
-		],
+		more: 'More about the game',
 		status: 'Status',
-		statusValue: 'Early prototype',
 		progressLabel: 'Development progress',
-		platforms: 'Platforms',
-		platformsValue: 'PC (planned)',
+		platforms: 'Platform',
+		platformsValue: 'Windows (.exe)',
 		release: 'Release',
-		releaseValue: 'When it is ready',
+		price: 'Price',
+		priceValue: 'Free',
 		screenshotsSoon: 'Screenshots coming soon',
-		wishlistSoon: 'Store page coming soon'
+		download: 'Free download',
+		downloadSoon: 'Free download coming soon',
+		downloadNote: 'Free for Windows. No account, no store, just the .exe.',
+		version: 'Version',
+		size: 'Size',
+		story: {
+			development: 'How it is made',
+			motivation: 'Why we are making it',
+			problems: 'Problems along the way',
+			bugs: 'Funny bugs'
+		}
+	},
+	games: {
+		title: 'Games',
+		intro: 'Everything we have made or are making. All our games are free.',
+		back: 'All games'
 	},
 	about: {
 		heading: 'Who we are',
@@ -108,7 +114,7 @@ const de: Dict = {
 			'BitFrost Studio ist ein kleines Indie-Gamestudio von zwei Freunden. Aktuell entwickeln wir ein Roguelike.'
 	},
 	nav: {
-		game: 'Spiel',
+		games: 'Spiele',
 		team: 'Team',
 		devlog: 'Devlog',
 		contact: 'Kontakt',
@@ -123,25 +129,31 @@ const de: Dict = {
 	},
 	game: {
 		heading: 'In Entwicklung',
-		codename: 'Codename: TBA',
-		genre: 'Roguelike',
-		pitch:
-			'Unser erstes Spiel als BitFrost: ein Roguelike, in dem jeder Run anders ist, jeder Tod dir etwas beibringt und jeder Sieg verdient ist.',
-		features: [
-			'Prozedural generierte Runs',
-			'Permadeath mit Meta-Progression',
-			'Handgemachte Pixel-Art',
-			'Präzises, gut lesbares Kampfsystem'
-		],
+		more: 'Mehr zum Spiel',
 		status: 'Status',
-		statusValue: 'Früher Prototyp',
 		progressLabel: 'Entwicklungsfortschritt',
-		platforms: 'Plattformen',
-		platformsValue: 'PC (geplant)',
+		platforms: 'Plattform',
+		platformsValue: 'Windows (.exe)',
 		release: 'Release',
-		releaseValue: 'Wenn es fertig ist',
+		price: 'Preis',
+		priceValue: 'Kostenlos',
 		screenshotsSoon: 'Screenshots folgen bald',
-		wishlistSoon: 'Store-Seite folgt bald'
+		download: 'Kostenlos herunterladen',
+		downloadSoon: 'Kostenloser Download folgt bald',
+		downloadNote: 'Kostenlos für Windows. Kein Account, kein Store, einfach die .exe.',
+		version: 'Version',
+		size: 'Größe',
+		story: {
+			development: 'Wie es entsteht',
+			motivation: 'Warum wir es machen',
+			problems: 'Probleme unterwegs',
+			bugs: 'Lustige Bugs'
+		}
+	},
+	games: {
+		title: 'Spiele',
+		intro: 'Alles, was wir gemacht haben oder gerade machen. Alle unsere Spiele sind kostenlos.',
+		back: 'Alle Spiele'
 	},
 	about: {
 		heading: 'Wer wir sind',

@@ -7,7 +7,7 @@
 	let { lang, t }: { lang: Locale; t: Dict } = $props();
 
 	const links = $derived([
-		{ path: '/#game', label: t.nav.game },
+		{ path: '/games', label: t.nav.games },
 		{ path: '/#team', label: t.nav.team },
 		{ path: '/devlog', label: t.nav.devlog },
 		{ path: '/#contact', label: t.nav.contact }

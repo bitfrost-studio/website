@@ -1,8 +1,12 @@
 <script lang="ts">
 	import logo from '#lib/assets/logo.png';
+	import DownloadButton from '#lib/components/DownloadButton.svelte';
+	import GameFacts from '#lib/components/GameFacts.svelte';
+	import GameScreen from '#lib/components/GameScreen.svelte';
 	import PixelAvatar from '#lib/components/PixelAvatar.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { posts } from '#lib/devlog.ts';
+	import { games } from '#lib/games.ts';
 	import { formatDate, href } from '#lib/i18n.ts';
 	import { site } from '#lib/site.ts';
 	import type { PageProps } from './$types';
@@ -11,8 +15,8 @@
 	const t = $derived(data.t);
 	const lang = $derived(data.lang);
 
-	// TODO: bump as the game progresses (0-100)
-	const progress = 15;
+	// The newest game gets the big card, the rest is on /games
+	const game = games[0];
 	const latest = posts.slice(0, 3);
 </script>
 
@@ -44,58 +48,27 @@
 	<div class="container">
 		<p class="eyebrow">// {t.game.heading}</p>
 		<div class="game pixel-box">
-			<div class="screen" aria-hidden="true">
-				<div class="dungeon">
-					{#each Array.from({ length: 48 }, (_, i) => i) as i (i)}
-						<span class="tile" style="--d: {(i * 37) % 11}"></span>
-					{/each}
-				</div>
-				<span class="screen-label">{t.game.screenshotsSoon}</span>
-			</div>
+			<GameScreen label={t.game.screenshotsSoon} />
 			<div class="game-info">
 				<div class="tags">
-					<span class="tag">{t.game.genre}</span>
-					<span class="tag">Pixel art</span>
+					{#each game.tags as tag (tag)}
+						<span class="tag">{tag}</span>
+					{/each}
 				</div>
-				<h2 class="section-title">{t.game.codename}</h2>
-				<p>{t.game.pitch}</p>
+				<h2 class="section-title">{game.title}</h2>
+				<p>{game.pitch[lang]}</p>
 				<ul class="features">
-					{#each t.game.features as feature (feature)}
+					{#each game.features[lang] as feature (feature)}
 						<li>{feature}</li>
 					{/each}
 				</ul>
 
-				<dl class="facts">
-					<div>
-						<dt>{t.game.status}</dt>
-						<dd>{t.game.statusValue}</dd>
-					</div>
-					<div>
-						<dt>{t.game.platforms}</dt>
-						<dd>{t.game.platformsValue}</dd>
-					</div>
-					<div>
-						<dt>{t.game.release}</dt>
-						<dd>{t.game.releaseValue}</dd>
-					</div>
-				</dl>
+				<GameFacts {game} {t} {lang} />
 
-				<div class="progress">
-					<span>{t.game.progressLabel}</span>
-					<div
-						class="bar"
-						role="progressbar"
-						aria-label={t.game.progressLabel}
-						aria-valuemin="0"
-						aria-valuemax="100"
-						aria-valuenow={progress}
-					>
-						<div class="fill" style="width: {progress}%"></div>
-					</div>
-					<span class="pct">{progress}%</span>
+				<div class="game-actions">
+					<a class="btn btn-ghost" href={href(`/games/${game.slug}`, lang)}>{t.game.more} →</a>
+					<DownloadButton {game} {t} />
 				</div>
-
-				<span class="btn" aria-disabled="true">{t.game.wishlistSoon}</span>
 			</div>
 		</div>
 	</div>
@@ -270,57 +243,6 @@
 		gap: 2.5rem;
 		padding: clamp(1.25rem, 3vw, 2.5rem);
 	}
-	.screen {
-		position: relative;
-		display: grid;
-		place-items: center;
-		aspect-ratio: 16 / 10;
-		background: var(--bg);
-		box-shadow: inset 0 0 0 var(--px) var(--shadow);
-		overflow: hidden;
-	}
-	.screen::after {
-		/* scanlines */
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.25) 0 2px, transparent 2px 4px);
-		pointer-events: none;
-	}
-	.dungeon {
-		position: absolute;
-		inset: 12%;
-		display: grid;
-		grid-template-columns: repeat(8, 1fr);
-		gap: 6px;
-		opacity: 0.55;
-	}
-	.tile {
-		background: var(--shadow);
-		animation: pulse 2.4s steps(3) infinite;
-		animation-delay: calc(var(--d) * -0.22s);
-	}
-	.tile:nth-child(7n + 3) {
-		background: #35458b;
-	}
-	.tile:nth-child(11n + 5) {
-		background: var(--violet);
-	}
-	@keyframes pulse {
-		50% {
-			opacity: 0.35;
-		}
-	}
-	.screen-label {
-		position: relative;
-		z-index: 1;
-		padding: 0.4rem 0.9rem;
-		font-family: var(--font-mono);
-		font-size: 1.4rem;
-		color: var(--cyan);
-		background: rgb(11 16 32 / 0.9);
-		box-shadow: inset 0 0 0 2px var(--cyan);
-	}
 
 	.tags {
 		display: flex;
@@ -334,56 +256,16 @@
 		display: grid;
 		gap: 0.35rem;
 	}
+	.game-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
 	.features li::before {
 		content: '◆';
 		margin-right: 0.6rem;
 		color: var(--cyan);
 		font-size: 0.8em;
-	}
-
-	.facts {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 1rem;
-		margin: 0 0 1.5rem;
-	}
-	.facts dt {
-		font-family: var(--font-mono);
-		font-size: 1.15rem;
-		color: var(--dim);
-		text-transform: uppercase;
-	}
-	.facts dd {
-		margin: 0;
-		color: var(--white);
-		font-weight: 600;
-	}
-
-	.progress {
-		display: grid;
-		grid-template-columns: 1fr auto;
-		align-items: center;
-		gap: 0.35rem 1rem;
-		margin-bottom: 1.75rem;
-		font-family: var(--font-mono);
-		font-size: 1.2rem;
-		color: var(--muted);
-	}
-	.progress > span:first-child {
-		grid-column: 1 / -1;
-	}
-	.bar {
-		height: 1.25rem;
-		padding: 3px;
-		background: var(--bg);
-		box-shadow: inset 0 0 0 3px var(--shadow);
-	}
-	.fill {
-		height: 100%;
-		background: repeating-linear-gradient(90deg, var(--cyan) 0 10px, var(--sky) 10px 12px);
-	}
-	.pct {
-		color: var(--cyan);
 	}
 
 	/* ---------- about ---------- */
@@ -567,9 +449,6 @@
 		.game,
 		.about {
 			grid-template-columns: 1fr;
-		}
-		.facts {
-			grid-template-columns: 1fr 1fr;
 		}
 	}
 </style>
