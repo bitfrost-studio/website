@@ -13,7 +13,6 @@ const en = {
 		game: 'Game',
 		team: 'Team',
 		devlog: 'Devlog',
-		press: 'Press',
 		contact: 'Contact',
 		skip: 'Skip to content',
 		language: 'Language'
@@ -82,33 +81,14 @@ const en = {
 	},
 	contact: {
 		heading: 'Say hello',
-		text: 'Questions, feedback, press inquiries or just want to talk about games? Drop us a message.',
+		text: 'Questions, feedback, bug reports or just want to talk about games? Drop us a message.',
 		email: 'Email us',
 		follow: 'Follow us',
 		soon: 'soon'
 	},
-	press: {
-		title: 'Press kit',
-		intro: 'Everything you need to write about BitFrost Studio. Free to use for coverage.',
-		factsheet: 'Factsheet',
-		facts: [
-			{ label: 'Developer', value: 'BitFrost Studio' },
-			{ label: 'Based in', value: 'Germany' },
-			{ label: 'Founded', value: 'TBA' },
-			{ label: 'Team size', value: '2' },
-			{ label: 'Current project', value: 'Untitled roguelike (in development)' }
-		],
-		about: 'About',
-		aboutText:
-			'BitFrost Studio is a small independent game studio founded by two friends. The studio is currently working on its first title, a roguelike with pixel art.',
-		assets: 'Logos & artwork',
-		download: 'Download',
-		contact: 'Press contact'
-	},
 	footer: {
 		imprint: 'Imprint',
 		privacy: 'Privacy',
-		press: 'Press kit',
 		made: 'Made with frost and pixels.'
 	},
 	error: {
@@ -131,7 +111,6 @@ const de: Dict = {
 		game: 'Spiel',
 		team: 'Team',
 		devlog: 'Devlog',
-		press: 'Presse',
 		contact: 'Kontakt',
 		skip: 'Zum Inhalt springen',
 		language: 'Sprache'
@@ -200,34 +179,14 @@ const de: Dict = {
 	},
 	contact: {
 		heading: 'Sag hallo',
-		text: 'Fragen, Feedback, Presseanfragen oder einfach Lust, über Spiele zu reden? Schreib uns.',
+		text: 'Fragen, Feedback, Bugreports oder einfach Lust, über Spiele zu reden? Schreib uns.',
 		email: 'E-Mail schreiben',
 		follow: 'Folge uns',
 		soon: 'bald'
 	},
-	press: {
-		title: 'Presskit',
-		intro:
-			'Alles, was du brauchst, um über BitFrost Studio zu berichten. Für Berichterstattung frei nutzbar.',
-		factsheet: 'Fakten',
-		facts: [
-			{ label: 'Entwickler', value: 'BitFrost Studio' },
-			{ label: 'Standort', value: 'Deutschland' },
-			{ label: 'Gegründet', value: 'TBA' },
-			{ label: 'Teamgröße', value: '2' },
-			{ label: 'Aktuelles Projekt', value: 'Roguelike ohne Titel (in Entwicklung)' }
-		],
-		about: 'Über uns',
-		aboutText:
-			'BitFrost Studio ist ein kleines unabhängiges Gamestudio, gegründet von zwei Freunden. Aktuell arbeitet das Studio an seinem ersten Titel, einem Roguelike mit Pixel-Art.',
-		assets: 'Logos & Artwork',
-		download: 'Herunterladen',
-		contact: 'Pressekontakt'
-	},
 	footer: {
 		imprint: 'Impressum',
 		privacy: 'Datenschutz',
-		press: 'Presskit',
 		made: 'Gemacht mit Frost und Pixeln.'
 	},
 	error: {

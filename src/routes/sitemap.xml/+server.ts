@@ -3,14 +3,7 @@ import { absoluteUrl, locales } from '#lib/i18n.ts';
 import { site } from '#lib/site.ts';
 import type { RequestHandler } from './$types';
 
-const pages = [
-	'/',
-	'/devlog',
-	'/press',
-	'/imprint',
-	'/privacy',
-	...posts.map((p) => `/devlog/${p.slug}`)
-];
+const pages = ['/', '/devlog', '/imprint', '/privacy', ...posts.map((p) => `/devlog/${p.slug}`)];
 
 export const GET: RequestHandler = () => {
 	const urls = pages.flatMap((path) =>

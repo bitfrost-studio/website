@@ -10,7 +10,6 @@
 		{ path: '/#game', label: t.nav.game },
 		{ path: '/#team', label: t.nav.team },
 		{ path: '/devlog', label: t.nav.devlog },
-		{ path: '/press', label: t.nav.press },
 		{ path: '/#contact', label: t.nav.contact }
 	]);
 </script>

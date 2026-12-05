@@ -13,7 +13,6 @@
 	<div class="container inner">
 		<p class="copy">© {year} {site.name}. {t.footer.made}</p>
 		<nav aria-label="Footer">
-			<a href={href('/press', lang)}>{t.footer.press}</a>
 			<a href={href('/imprint', lang)}>{t.footer.imprint}</a>
 			<a href={href('/privacy', lang)}>{t.footer.privacy}</a>
 		</nav>
