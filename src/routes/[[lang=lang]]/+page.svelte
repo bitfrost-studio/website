@@ -412,6 +412,7 @@
 	}
 	.stats strong {
 		font-family: var(--font-pixel);
+		font-weight: 400;
 		font-size: 2.75rem;
 		line-height: 1;
 		min-width: 2.5rem;

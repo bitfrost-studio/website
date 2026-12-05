@@ -85,7 +85,7 @@
 		gap: 0.65rem;
 		font-family: var(--font-pixel);
 		font-size: 1.35rem;
-		font-weight: 600;
+		font-weight: 400;
 		color: var(--white);
 		text-decoration: none;
 		white-space: nowrap;

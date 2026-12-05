@@ -1,6 +1,4 @@
 <script lang="ts">
-	import '@fontsource/pixelify-sans/400.css';
-	import '@fontsource/pixelify-sans/600.css';
 	import '@fontsource/vt323/400.css';
 	import '../app.css';
 	import Header from '#lib/components/Header.svelte';
