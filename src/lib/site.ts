@@ -3,8 +3,7 @@
 export const site = {
 	name: 'BitFrost Studio',
 	url: 'https://bitfrost-studio.mrxmrq.de',
-	/** TODO: real contact address */
-	email: 'hello@example.com',
+	email: 'support@mrxmrq.de',
 	/** Leave `url` empty to show the channel as "coming soon". */
 	socials: [
 		{ name: 'Discord', url: '' },
