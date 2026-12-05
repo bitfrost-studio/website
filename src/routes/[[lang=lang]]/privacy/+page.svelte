@@ -29,8 +29,8 @@
 
 			<h2>2. Verantwortliche</h2>
 			<p>
-				Verantwortlich für die Datenverarbeitung auf dieser Website sind die im
-				<a href={href('/imprint', lang)}>Impressum</a> genannten Personen.<br />
+				Verantwortlich für die Datenverarbeitung auf dieser Website ist die im
+				<a href={href('/imprint', lang)}>Impressum</a> genannte Person.<br />
 				E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
 			</p>
 
@@ -75,8 +75,8 @@
 
 			<h2>2. Controller</h2>
 			<p>
-				The people named in the <a href={href('/imprint', lang)}>imprint</a> are responsible for
-				data processing on this website.<br />
+				The person named in the <a href={href('/imprint', lang)}>imprint</a> is responsible for data
+				processing on this website.<br />
 				Email: <a href={`mailto:${site.email}`}>{site.email}</a>
 			</p>
 

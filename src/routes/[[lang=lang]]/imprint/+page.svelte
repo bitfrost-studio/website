@@ -1,12 +1,14 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
+	import { href } from '#lib/i18n.ts';
 	import { site } from '#lib/site.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const lang = $derived(data.lang);
 
-	// TODO: fill in the real details (required by § 5 DDG). Placeholders are in [brackets].
+	// Modelled on https://mrxmrq.de/impressum/. BitFrost Studio is a hobby project, not a company,
+	// so it must not appear as the provider here.
 </script>
 
 <Seo
@@ -27,11 +29,9 @@
 		<div lang="de">
 			<h2>Angaben gemäß § 5 DDG</h2>
 			<p>
-				[Vorname Nachname]<br />
-				[Vorname Nachname]<br />
-				BitFrost Studio<br />
-				[Straße Hausnummer]<br />
-				[PLZ Ort]<br />
+				Marvin Bäumer<br />
+				Ottenhauser Weg 1<br />
+				33100 Paderborn<br />
 				Deutschland
 			</p>
 
@@ -39,14 +39,17 @@
 			<p>E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
 
 			<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-			<p>[Vorname Nachname], Anschrift wie oben</p>
+			<p>Marvin Bäumer, Anschrift wie oben</p>
 
-			<h2>Haftung für Links</h2>
+			<h2>Hinweis</h2>
 			<p>
-				Unsere Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen
-				Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder
-				Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige
-				Links umgehend entfernen.
+				Dies ist eine private, nicht kommerzielle Website. „BitFrost Studio“ ist der Name eines
+				Hobbyprojekts und keine eingetragene Firma. Es gibt keine Werbung und keine
+				kostenpflichtigen Angebote, alle Spiele sind kostenlos.
+			</p>
+			<p>
+				Wie wir mit Daten umgehen, steht in der
+				<a href={href('/privacy', 'de')}>Datenschutzerklärung</a>.
 			</p>
 		</div>
 	</div>
